@@ -1,5 +1,6 @@
 import './estilos/principal.css';
 import { CATALOGO_DIOSABQ } from './datos/catalogo_diosabq.js';
+import { obtenerConfiguracionEntorno } from './configuracion/entorno.js';
 import {
   calcularMetricasCatalogo,
   filtrarYOrdenarProductos,
@@ -154,6 +155,14 @@ function iniciarAplicacion() {
     estadoAplicacion.carrito = [];
     actualizarVistaCarrito();
   });
+
+  const configuracionEntorno = obtenerConfiguracionEntorno();
+  const elementoEntornoDespliegue = document.getElementById('estado-entorno-despliegue');
+
+  if (elementoEntornoDespliegue) {
+    elementoEntornoDespliegue.textContent =
+      `Entorno: ${configuracionEntorno.nombreEntorno} · Versión ${configuracionEntorno.versionAplicacion}`;
+  }
 
   const categoriasDisponibles = obtenerCategoriasUnicas(CATALOGO_DIOSABQ);
   renderizarOpcionesCategorias(elementosDom.selectorCategoria, categoriasDisponibles);

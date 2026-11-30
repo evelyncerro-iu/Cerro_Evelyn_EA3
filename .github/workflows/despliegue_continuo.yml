@@ -40,6 +40,11 @@ jobs:
         run: npm run test
 
       - name: Compilar artefacto web para producción
+        env:
+          VITE_TITULO_APP: Diosa Bq · Catálogo Interactivo
+          VITE_ENTORNO: Producción · GitHub Pages
+          VITE_VERSION_APP: 1.0.0
+          VITE_RUTA_BASE: /Cerro_Evelyn_EA3/
         run: npm run build
 
       - name: Configurar entorno de GitHub Pages
