@@ -33,6 +33,9 @@ Cerro_Evelyn_EA3/
 │   └── workflows/
 │       ├── integracion_continua.yml   # Pipeline CI: ESLint + Vitest + Build (Node 20 y 22)
 │       └── despliegue_continuo.yml    # Pipeline CD: Validación + Compilación + GitHub Pages
+├── evidencias/
+│   ├── aplicacion_desplegada.png      # Captura de la aplicación web en producción (GitHub Pages)
+│   └── pipeline_ci_cd.png             # Captura de workflows CI y CD aprobados en GitHub Actions
 ├── pruebas/
 │   ├── entorno.test.js                # Pruebas unitarias de configuración de entorno
 │   ├── gestor_catalogo.test.js        # Pruebas unitarias de filtros, orden y métricas
@@ -180,4 +183,8 @@ Para que el despliegue automatizado funcione correctamente en el repositorio:
 * **URL en producción:** [https://evelyncerro-iu.github.io/Cerro_Evelyn_EA3/](https://evelyncerro-iu.github.io/Cerro_Evelyn_EA3/)
 * **Ejecuciones de GitHub Actions (CI y CD):** [https://github.com/evelyncerro-iu/Cerro_Evelyn_EA3/actions](https://github.com/evelyncerro-iu/Cerro_Evelyn_EA3/actions)
 
-> **Nota para capturas de pantalla:** Una vez activada la fuente *GitHub Actions* en **Settings → Pages**, guarda las capturas en la carpeta `evidencias/` (por ejemplo `evidencias/pipeline_ci_cd.png` y `evidencias/app_desplegada.png`) para visualizarlas directamente en esta sección.
+#### Pipelines de Integración Continua (CI) y Despliegue Continuo (CD) aprobados
+![Ejecución exitosa de GitHub Actions CI y CD](evidencias/pipeline_ci_cd.png)
+
+#### Aplicación web desplegada en vivo en GitHub Pages
+![Aplicación web Catálogo Diosa Bq desplegada en GitHub Pages](evidencias/aplicacion_desplegada.png)
