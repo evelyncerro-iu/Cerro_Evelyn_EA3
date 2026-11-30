@@ -1,0 +1,44 @@
+name: Integración Continua (CI)
+
+on:
+  push:
+    branches:
+      - main
+      - desarrollo
+  pull_request:
+    branches:
+      - main
+      - desarrollo
+  workflow_dispatch:
+
+jobs:
+  calidad_y_pruebas:
+    name: Validar calidad, pruebas y compilación (Node ${{ matrix.version-node }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version-node: ['20', '22']
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js ${{ matrix.version-node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.version-node }}
+          cache: npm
+
+      - name: Instalar dependencias limpias
+        run: npm ci
+
+      - name: Ejecutar análisis estático con ESLint
+        run: npm run lint
+
+      - name: Ejecutar pruebas unitarias con Vitest
+        run: npm run test
+
+      - name: Verificar compilación de producción con Vite
+        run: npm run build

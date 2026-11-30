@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo Interactivo Diosa Bq — Evidencia de Aprendizaje 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="encabezado-principal">
+      <div class="contenedor encabezado-contenido">
+        <div class="marca-bloque">
+          <span class="insignia-evidencia">EA3 · CI/CD con GitHub Actions</span>
+          <h1 class="titulo-sitio">Diosa Bq · Catálogo Interactivo</h1>
+          <p class="subtitulo-sitio">
+            Aplicación web desplegada automáticamente en la nube, dando continuidad al análisis y extracción de datos de EA1 y EA2.
+          </p>
+        </div>
+        <button id="boton-abrir-carrito" class="boton-carrito" type="button" aria-label="Abrir resumen de compra">
+          <span>Mi pedido</span>
+          <span id="contador-carrito" class="contador-insignia">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="contenedor contenido-principal">
+      <section class="panel-metricas" aria-label="Indicadores del catálogo">
+        <article class="tarjeta-metrica">
+          <span class="etiqueta-metrica">Productos visibles</span>
+          <strong id="metrica-total" class="valor-metrica">0</strong>
+        </article>
+        <article class="tarjeta-metrica">
+          <span class="etiqueta-metrica">Precio promedio</span>
+          <strong id="metrica-promedio" class="valor-metrica">$0 COP</strong>
+        </article>
+        <article class="tarjeta-metrica">
+          <span class="etiqueta-metrica">Precio mínimo</span>
+          <strong id="metrica-minimo" class="valor-metrica">$0 COP</strong>
+        </article>
+        <article class="tarjeta-metrica">
+          <span class="etiqueta-metrica">Precio máximo</span>
+          <strong id="metrica-maximo" class="valor-metrica">$0 COP</strong>
+        </article>
+      </section>
+
+      <section class="barra-controles" aria-label="Filtros y búsqueda">
+        <div class="grupo-control grupo-busqueda">
+          <label for="campo-busqueda" class="etiqueta-control">Buscar producto o marca</label>
+          <input
+            id="campo-busqueda"
+            type="search"
+            class="entrada-texto"
+            placeholder="Ej. brocha, pestañina, espejo, Guzel..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="grupo-control">
+          <label for="selector-categoria" class="etiqueta-control">Categoría</label>
+          <select id="selector-categoria" class="selector-control">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div class="grupo-control">
+          <label for="selector-orden" class="etiqueta-control">Ordenar por</label>
+          <select id="selector-orden" class="selector-control">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre: A - Z</option>
+          </select>
+        </div>
+      </section>
+
+      <section aria-label="Listado de productos">
+        <div id="rejilla-productos" class="rejilla-productos"></div>
+        <div id="estado-vacio" class="estado-vacio oculto">
+          <p class="mensaje-vacio">No se encontraron productos que coincidan con tu búsqueda.</p>
+          <button id="boton-limpiar-filtros" class="boton-secundario" type="button">
+            Limpiar filtros
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <aside id="panel-carrito" class="panel-carrito oculto" aria-label="Resumen del carrito">
+      <div class="carrito-cabecera">
+        <h2>Tu pedido estimado</h2>
+        <button id="boton-cerrar-carrito" class="boton-icono" type="button" aria-label="Cerrar carrito">
+          ✕
+        </button>
+      </div>
+      <div id="lista-carrito" class="carrito-lista"></div>
+      <div class="carrito-pie">
+        <div class="carrito-resumen-total">
+          <span>Total estimado</span>
+          <strong id="total-carrito">$0 COP</strong>
+        </div>
+        <div class="carrito-acciones">
+          <button id="boton-vaciar-carrito" class="boton-secundario" type="button">Vaciar</button>
+          <button id="boton-confirmar-pedido" class="boton-primario" type="button">Simular pedido</button>
+        </div>
+        <p id="mensaje-confirmacion" class="mensaje-confirmacion oculto"></p>
+      </div>
+    </aside>
+
+    <footer class="pie-pagina">
+      <div class="contenedor pie-contenido">
+        <p><strong>Evelyn Cerro</strong> · Evidencia de Aprendizaje 3 (Continuidad EA1 y EA2)</p>
+        <p>Integración Continua (ESLint + Vitest) y Despliegue Continuo en GitHub Pages</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/principal.js"></script>
+  </body>
+</html>

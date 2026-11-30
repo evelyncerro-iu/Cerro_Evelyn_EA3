@@ -1,0 +1,64 @@
+name: Despliegue Continuo (CD) en GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  compilar_y_validar:
+    name: Validar y compilar aplicación web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias limpias
+        run: npm ci
+
+      - name: Verificar calidad del código (ESLint)
+        run: npm run lint
+
+      - name: Ejecutar pruebas unitarias (Vitest)
+        run: npm run test
+
+      - name: Compilar artefacto web para producción
+        run: npm run build
+
+      - name: Configurar entorno de GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar artefacto de despliegue
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  desplegar_nube:
+    name: Desplegar en GitHub Pages
+    needs: compilar_y_validar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+
+    steps:
+      - name: Publicar aplicación en entorno real (GitHub Pages)
+        id: despliegue
+        uses: actions/deploy-pages@v4
